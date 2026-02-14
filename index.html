@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EliteCommerce | Premium Shopping Experience</title>
+    <meta name="description"
+        content="Experience premium shopping with EliteCommerce. Discover curated collections, seamless cart management, and advanced filtering.">
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header class="header">
+        <nav class="nav-container container">
+            <div class="logo">
+                <i data-lucide="shopping-bag" class="logo-icon"></i>
+                <span class="logo-text">Elite<span>Commerce</span></span>
+            </div>
+
+            <div class="search-bar">
+                <input type="text" id="searchInput" placeholder="Search products...">
+                <button id="searchBtn"><i data-lucide="search"></i></button>
+            </div>
+
+            <div class="nav-actions">
+                <button class="cart-btn" id="openCart">
+                    <i data-lucide="shopping-cart"></i>
+                    <span class="cart-count">0</span>
+                </button>
+                <button class="mobile-menu-btn">
+                    <i data-lucide="menu"></i>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <div class="hero-content container">
+                <h1 class="hero-title">Timeless Style. Modern Elegance.</h1>
+                <p class="hero-subtitle">Explore our boutique collection of premium apparel and designer handbags.</p>
+                <a href="#shop" class="btn btn-primary">Discover Style</a>
+            </div>
+        </section>
+
+        <section id="shop" class="shop-section container">
+            <div class="shop-header">
+                <h2 class="section-title">Latest Arrivals</h2>
+                <div class="filter-controls">
+                    <select id="categoryFilter" class="filter-select">
+                        <option value="all">All Styles</option>
+                        <option value="clothing">Boutique Clothing</option>
+                        <option value="bags">Designer Bags</option>
+                        <option value="footwear">Premium Footwear</option>
+                        <option value="jewelry">Fine Jewelry</option>
+                    </select>
+                    <div class="price-filter">
+                        <span>Price:</span>
+                        <input type="range" id="priceRange" min="0" max="50000" step="500" value="50000">
+                        <span id="priceValue">₹50,000</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-grid" id="productGrid">
+                <!-- Products will be injected here by JS -->
+                <div class="loading-state">
+                    <div class="spinner"></div>
+                    <p>Loading products...</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Cart Sidebar / Modal -->
+    <div class="cart-overlay" id="cartOverlay">
+        <div class="cart-sidebar">
+            <div class="cart-header">
+                <h3>Your Cart <span id="cartCountTitle">(0)</span></h3>
+                <button class="close-cart" id="closeCart">
+                    <i data-lucide="x"></i>
+                </button>
+            </div>
+            <div class="cart-items" id="cartItems">
+                <!-- Cart items will be injected here -->
+                <div class="empty-cart-message">
+                    <i data-lucide="shopping-cart" size="48"></i>
+                    <p>Your cart is empty</p>
+                    <button class="btn btn-primary" id="continueShopping">Continue Shopping</button>
+                </div>
+            </div>
+            <div class="cart-footer">
+                <div class="cart-total">
+                    <span>Subtotal:</span>
+                    <span id="cartTotalAmount">₹0</span>
+                </div>
+                <button class="btn btn-primary btn-block checkout-btn">Proceed to Checkout</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="notification" class="notification"></div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-info">
+                    <div class="logo">
+                        <i data-lucide="shopping-bag" class="logo-icon"></i>
+                        <span class="logo-text">Elite<span>Commerce</span></span>
+                    </div>
+                    <p>Defining the future of online shopping with premium quality and unparalleled service.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#">Shop All</a></li>
+                        <li><a href="#">Featured</a></li>
+                        <li><a href="#">New Arrivals</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-contact">
+                    <h4>Newsletter</h4>
+                    <p>Subscribe to receive updates, access to exclusive deals, and more.</p>
+                    <div class="newsletter-form">
+                        <input type="email" placeholder="Enter your email">
+                        <button class="btn btn-primary">Subscribe</button>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 EliteCommerce. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+    </script>
+</body>
+
+</html>
